@@ -1,4 +1,4 @@
-import { getMembers } from "./api.js";
+import { getMembers, createMember } from "./api.js";
 
 const membersList = document.getElementById("members-list");
 
@@ -42,3 +42,28 @@ async function loadMembers() {
 }
 
 loadMembers();
+const memberForm = document.getElementById("member-form");
+const submitBtn = document.getElementById("submit-btn");
+
+memberForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const member = {
+    name: document.getElementById("name").value,
+    document: document.getElementById("document").value,
+    birthDate: document.getElementById("birthDate").value,
+    plan: document.getElementById("plan").value,
+  };
+
+  submitBtn.disabled = true;
+
+  try {
+    await createMember(member);
+    memberForm.reset();
+    loadMembers();
+  } catch (error) {
+    alert("No se pudo registrar el socio.");
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
