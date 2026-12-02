@@ -1,0 +1,44 @@
+import { getMembers } from "./api.js";
+
+const membersList = document.getElementById("members-list");
+
+function showMessage(text) {
+  membersList.innerHTML = `<p class="text-gray-500">${text}</p>`;
+}
+
+function renderMembers(members) {
+  membersList.innerHTML = "";
+
+  members.forEach((member) => {
+    membersList.innerHTML += `
+      <div class="border p-3 mb-2 flex justify-between items-center">
+        <div>
+          <p class="font-bold">${member.name}</p>
+          <p>Documento: ${member.document}</p>
+          <p>Plan: ${member.plan}</p>
+        </div>
+        <button data-id="${member.id}" class="delete-btn bg-red-500 text-white p-2 rounded">
+          Eliminar
+        </button>
+      </div>
+    `;
+  });
+}
+
+async function loadMembers() {
+  showMessage("Cargando socios...");
+
+  try {
+    const members = await getMembers();
+
+    if (members.length === 0) {
+      showMessage("No hay socios registrados.");
+    } else {
+      renderMembers(members);
+    }
+  } catch (error) {
+    showMessage("No pudimos conectar con el servidor.");
+  }
+}
+
+loadMembers();
