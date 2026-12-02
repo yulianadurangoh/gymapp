@@ -1,4 +1,4 @@
-import { getMembers, createMember } from "./api.js";
+import { getMembers, createMember, deleteMember } from "./api.js";
 
 const membersList = document.getElementById("members-list");
 
@@ -65,5 +65,19 @@ memberForm.addEventListener("submit", async (event) => {
     alert("No se pudo registrar el socio.");
   } finally {
     submitBtn.disabled = false;
+  }
+});
+membersList.addEventListener("click", async (event) => {
+  if (!event.target.classList.contains("delete-btn")) {
+    return;
+  }
+
+  const id = event.target.dataset.id;
+
+  try {
+    await deleteMember(id);
+    loadMembers();
+  } catch (error) {
+    alert("No se pudo eliminar el socio.");
   }
 });
