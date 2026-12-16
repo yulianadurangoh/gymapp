@@ -1,4 +1,5 @@
 import { getMembers, createMember, deleteMember } from "./api.js";
+import { validarSocio } from "./validators.js";
 
 const membersList = document.getElementById("members-list");
 
@@ -49,11 +50,17 @@ memberForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const member = {
-    name: document.getElementById("name").value,
-    document: document.getElementById("document").value,
+    name: document.getElementById("name").value.trim(),
+    document: document.getElementById("document").value.trim(),
     birthDate: document.getElementById("birthDate").value,
     plan: document.getElementById("plan").value,
   };
+
+  const validacion = validarSocio(member);
+  if (!validacion.ok) {
+    alert(validacion.mensaje);
+    return;
+  }
 
   submitBtn.disabled = true;
 
