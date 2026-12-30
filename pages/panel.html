@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel - GymApp</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-stone-100 font-serif">
+
+    <header class="bg-green-800 text-white p-4 flex justify-between items-center">
+        <h1 class="text-2xl font-bold">GymApp</h1>
+        <div>
+            <span id="greeting"></span>
+            <button id="logout-btn" class="ml-3 border border-white text-white p-2 rounded-md hover:bg-green-900">
+                Cerrar sesión
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-md mx-auto mt-8">
+
+        <section class="bg-white p-6 rounded shadow mb-6">
+            <h2 class="text-xl font-bold mb-4">Registrar socio</h2>
+
+            <form id="member-form">
+                <label for="name">Nombre</label>
+                <input type="text" id="name" class="border border-stone-300 rounded-md w-full p-2 mb-4">
+
+                <label for="document">Documento</label>
+                <input type="text" id="document" class="border border-stone-300 rounded-md w-full p-2 mb-4">
+
+                <label for="birthDate">Fecha de nacimiento</label>
+                <input type="date" id="birthDate" class="border border-stone-300 rounded-md w-full p-2 mb-4">
+
+                <label for="plan">Plan</label>
+                <select id="plan" class="border border-stone-300 rounded-md w-full p-2 mb-4">
+                    <option value="">Selecciona un plan</option>
+                    <option value="Mensual">Mensual</option>
+                    <option value="Trimestral">Trimestral</option>
+                    <option value="Anual">Anual</option>
+                </select>
+
+                <button type="submit" id="submit-btn"
+                    class="bg-green-800 hover:bg-green-900 text-white w-full p-2 rounded-md">
+                    Registrar
+                </button>
+            </form>
+        </section>
+
+        <section class="bg-white p-6 rounded shadow">
+            <h2 class="text-xl font-bold mb-4">Socios registrados</h2>
+            <div id="members-list"></div>
+        </section>
+
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="module" src="../js/panel.js"></script>
+</body>
+
+</html>
