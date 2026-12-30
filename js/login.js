@@ -1,4 +1,6 @@
 import { getAdmins } from "./api.js";
+import { redirectIfLogged } from "./auth.js";
+redirectIfLogged();
 
 const loginForm = document.getElementById("login-form");
 

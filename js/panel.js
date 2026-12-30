@@ -1,6 +1,27 @@
 import { getMembers, createMember, deleteMember, findMemberByDocument } from "./api.js";
 import { validarSocio } from "./validators.js";
+import { getSession, requireAuth, logout } from "./auth.js";
 
+requireAuth();
+
+const session = getSession();
+if (session) {
+  document.getElementById("greeting").textContent = `Hola, ${session.user}`;
+}
+
+document.getElementById("logout-btn").addEventListener("click", async () => {
+  const respuesta = await Swal.fire({
+    title: "¿Cerrar sesión?",
+    icon: "question",
+    showCancelButton: true,
+    confirmButtonText: "Sí, salir",
+    cancelButtonText: "Cancelar",
+  });
+
+  if (respuesta.isConfirmed) {
+    logout();
+  }
+});
 const membersList = document.getElementById("members-list");
 
 function showMessage(text) {
