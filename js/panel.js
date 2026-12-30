@@ -65,6 +65,14 @@ memberForm.addEventListener("submit", async (event) => {
   submitBtn.disabled = true;
 
   try {
+    const members = await getMembers();
+    const repetido = members.some((m) => m.document === member.document);
+
+    if (repetido) {
+      alert("Ya existe un socio con ese documento.");
+      return;
+    }
+
     await createMember(member);
     memberForm.reset();
     loadMembers();
