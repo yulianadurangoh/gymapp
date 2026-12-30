@@ -58,7 +58,7 @@ memberForm.addEventListener("submit", async (event) => {
 
   const validacion = validarSocio(member);
   if (!validacion.ok) {
-    alert(validacion.mensaje);
+    Swal.fire("Revisa los datos", validacion.mensaje, "warning");
     return;
   }
 
@@ -68,15 +68,16 @@ memberForm.addEventListener("submit", async (event) => {
     const repetido = await findMemberByDocument(member.document);
 
     if (repetido) {
-      alert("Ya existe un socio con ese documento.");
+      Swal.fire("Documento repetido", "Ya existe un socio con ese documento.", "error");
       return;
     }
 
     await createMember(member);
+    Swal.fire("Listo", "Socio registrado.", "success");
     memberForm.reset();
     loadMembers();
   } catch (error) {
-    alert("No se pudo registrar el socio.");
+    Swal.fire("Error", "No se pudo registrar el socio.", "error");
   } finally {
     submitBtn.disabled = false;
   }
@@ -88,10 +89,23 @@ membersList.addEventListener("click", async (event) => {
 
   const id = event.target.dataset.id;
 
+  const respuesta = await Swal.fire({
+    title: "¿Eliminar socio?",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Sí, eliminar",
+    cancelButtonText: "Cancelar",
+  });
+
+  if (!respuesta.isConfirmed) {
+    return;
+  }
+
   try {
     await deleteMember(id);
+    Swal.fire("Eliminado", "El socio fue eliminado.", "success");
     loadMembers();
   } catch (error) {
-    alert("No se pudo eliminar el socio.");
+    Swal.fire("Error", "No se pudo eliminar el socio.", "error");
   }
 });
