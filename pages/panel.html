@@ -8,13 +8,13 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
-<body class="bg-gray-100">
+<body class="bg-stone-100 font-serif">
 
-    <header class="bg-white shadow p-4 flex justify-between">
+    <header class="bg-green-800 text-white p-4 flex justify-between items-center">
         <h1 class="text-2xl font-bold">GymApp</h1>
         <div>
             <span id="greeting"></span>
-            <button id="logout-btn" class="bg-red-500 text-white p-2 rounded">
+            <button id="logout-btn" class="ml-3 border border-white text-white p-2 rounded-md hover:bg-green-900">
                 Cerrar sesión
             </button>
         </div>
@@ -27,16 +27,16 @@
 
             <form id="member-form">
                 <label for="name">Nombre</label>
-                <input type="text" id="name" class="border w-full p-2 mb-4">
+                <input type="text" id="name" class="border border-stone-300 rounded-md w-full p-2 mb-4">
 
                 <label for="document">Documento</label>
-                <input type="text" id="document" class="border w-full p-2 mb-4">
+                <input type="text" id="document" class="border border-stone-300 rounded-md w-full p-2 mb-4">
 
                 <label for="birthDate">Fecha de nacimiento</label>
-                <input type="date" id="birthDate" class="border w-full p-2 mb-4">
+                <input type="date" id="birthDate" class="border border-stone-300 rounded-md w-full p-2 mb-4">
 
                 <label for="plan">Plan</label>
-                <select id="plan" class="border w-full p-2 mb-4">
+                <select id="plan" class="border border-stone-300 rounded-md w-full p-2 mb-4">
                     <option value="">Selecciona un plan</option>
                     <option value="Mensual">Mensual</option>
                     <option value="Trimestral">Trimestral</option>
@@ -44,7 +44,7 @@
                 </select>
 
                 <button type="submit" id="submit-btn"
-                    class="bg-blue-600 text-white w-full p-2 rounded disabled:opacity-50">
+                    class="bg-green-800 hover:bg-green-900 text-white w-full p-2 rounded-md">
                     Registrar
                 </button>
             </form>

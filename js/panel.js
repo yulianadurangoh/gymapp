@@ -33,13 +33,13 @@ function renderMembers(members) {
 
   members.forEach((member) => {
     membersList.innerHTML += `
-      <div class="border p-3 mb-2 flex justify-between items-center">
+      <div class="bg-white border border-stone-300 rounded-md p-3 mb-2 flex justify-between items-center">
         <div>
           <p class="font-bold">${member.name}</p>
           <p>Documento: ${member.document}</p>
           <p>Plan: ${member.plan}</p>
         </div>
-        <button data-id="${member.id}" class="delete-btn bg-red-500 text-white p-2 rounded">
+        <button data-id="${member.id}" class="delete-btn border border-green-800 text-green-800 p-2 rounded-md hover:bg-green-100">
           Eliminar
         </button>
       </div>
