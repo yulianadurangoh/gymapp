@@ -28,3 +28,5 @@ export async function findMemberByDocument(document) {
   const members = await getMembers();
   return members.find((m) => m.document === document);
 }
+
+export const getAdmins = () => request("/admins");
