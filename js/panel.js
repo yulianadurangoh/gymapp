@@ -1,4 +1,4 @@
-import { getMembers, createMember, deleteMember } from "./api.js";
+import { getMembers, createMember, deleteMember, findMemberByDocument } from "./api.js";
 import { validarSocio } from "./validators.js";
 
 const membersList = document.getElementById("members-list");
@@ -65,8 +65,7 @@ memberForm.addEventListener("submit", async (event) => {
   submitBtn.disabled = true;
 
   try {
-    const members = await getMembers();
-    const repetido = members.some((m) => m.document === member.document);
+    const repetido = await findMemberByDocument(member.document);
 
     if (repetido) {
       alert("Ya existe un socio con ese documento.");

@@ -23,3 +23,8 @@ export const createMember = (member) =>
 
 export const deleteMember = (id) =>
   request(`/members/${id}`, { method: "DELETE" });
+
+export async function findMemberByDocument(document) {
+  const members = await getMembers();
+  return members.find((m) => m.document === document);
+}
